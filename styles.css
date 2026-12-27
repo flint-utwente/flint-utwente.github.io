@@ -5,11 +5,11 @@
   font-display: swap;
 }
 :root {
-  --ink: #1c1c19;
-  --text: #50514d;
-  --paper: #faf9f5;
-  --line: #d3d3cc;
-  --accent: #ff5017;
+  --ink: #25221e;
+  --text: #504b42;
+  --paper: #faf5eb;
+  --line: #d4c7b5;
+  --accent: #ae3d20;
   --width: min(88vw, 1380px);
 }
 * {box-sizing: border-box}
@@ -49,7 +49,7 @@ header {border-bottom: 1px solid var(--line); position: relative; z-index: 2}
   transition: transform .18s;
 }
 #navigation a:is([aria-current],:hover)::after {transform: scaleX(1)}
-.join {gap: 22px; border: 1px solid; padding: 11px 19px; border-radius: 5px; margin-left: clamp(18px, 3vw, 65px)}
+.join {gap: 22px; border: 1px solid; padding: 11px 19px; border-radius: 2px; margin-left: clamp(18px, 3vw, 65px)}
 .join svg {width: 16px; height: 16px}
 .join:is([aria-current],:hover) {background: var(--ink); color: var(--paper); border-color: var(--ink)}
 .toggle {display: none}
@@ -58,7 +58,7 @@ header {border-bottom: 1px solid var(--line); position: relative; z-index: 2}
 .hero {
   display: grid;
   align-items: center;
-  grid-template-columns: 55% 45%;
+  grid-template-columns: 49% 51%;
   padding-block: clamp(48px,4vw,70px) clamp(56px,4.7vw,80px);
 }
 .label {
@@ -97,7 +97,7 @@ h1 span {color: var(--accent)}
   color: white;
   font-weight: 525;
   font-size: 15px;
-  border-radius: 5px;
+  border-radius: 2px;
   transition: background .2s;
 }
 .primary svg {transform: rotate(45deg); width: 19px; height: 19px}
@@ -112,7 +112,7 @@ h1 span {color: var(--accent)}
   z-index: -1;
 }
 .drawing img {
-  width: 90%;
+  width: 100%;
   height: auto;
   display: block;
   mix-blend-mode: multiply;
@@ -127,12 +127,12 @@ h1 span {color: var(--accent)}
 .drawing i:nth-of-type(4) {bottom: 0; right: 0}
 
 /* Site directory */
-.directory {border-top: 1px solid var(--line); background: #f3f2ec}
+.directory {border-top: 1px solid var(--line); background: #f2e9da}
 .grid {display: grid; grid-template-columns: repeat(4,1fr); padding: clamp(34px,3vw,52px) 0}
 .grid a {padding: 0 clamp(24px,2.4vw,40px)}
 .grid a:first-child {padding-left: 0}
 .grid a:last-child {padding-right: 0}
-.grid a + a {border-left: 1px solid #cacac2}
+.grid a + a {border-left: 1px solid #ccbeaa}
 .symbols-row {display: flex; justify-content: space-between; align-items: flex-start; margin: 0 0 23px}
 .icon {width: 44px; height: 44px; fill: none; stroke: var(--accent); stroke-width: 2.15; stroke-linejoin: round; stroke-linecap: round}
 .symbols-row svg:last-child {transition: transform .2s}
@@ -193,7 +193,7 @@ footer {border-top: 1px solid var(--line)}
   .lead, .hero .lead {text-wrap: pretty; max-width: 30em; margin-top: 18px}
   .primary {font-size: 14px; padding: 14px 18px; margin-top: 24px}
   .drawing {width: min(100%,410px); margin-inline: auto}
-  .drawing img {width: 88%}
+  .drawing img {width: 100%}
   .heading, .row {grid-template-columns: 100%; gap: 14px}
   .heading .drawing {display: none}
   .row p, .row ul {font-size: 16px}
@@ -218,7 +218,7 @@ footer {border-top: 1px solid var(--line)}
   .bar {height: clamp(72px,5.75vw,94px)}
   .hero {padding-block: clamp(34px,3vw,54px)}
   .hero h1 {font-size: min(5.5vw,86px)}
-  .hero .drawing img {width: min(90%,55vh); min-width: 75%}
+  .hero .drawing img {width: min(100%,74vh); min-width: 82%}
   .label {margin-bottom: 1.6vw}
   .hero .lead {margin-top: 1.5vw}
   .hero .primary {margin-top: 2vw}
@@ -233,7 +233,7 @@ footer {border-top: 1px solid var(--line)}
   .bar {height: clamp(64px, 10vh, 94px)}
   .hero {padding-block: clamp(20px, 3.8vh, 54px)}
   .hero h1 {font-size: clamp(56px, 9.3vh, 86px)}
-  .hero .drawing img {width: min(90%, 52vh); min-width: 64%}
+  .hero .drawing img {width: min(100%, 70vh); min-width: 76%}
   .label {margin-bottom: clamp(14px, 2.4vh, 26px)}
   .hero .lead {font-size: clamp(16px, 2.4vh, 22px); margin-top: clamp(14px, 2.5vh, 26px)}
   .hero .primary {margin-top: clamp(16px, 3vh, 32px); padding-block: clamp(11px, 1.8vh, 16px)}
@@ -243,4 +243,36 @@ footer {border-top: 1px solid var(--line)}
   .symbols-row {margin-bottom: clamp(10px, 1.8vh, 16px)}
   .grid h2 {font-size: clamp(22px, 3.3vh, 32px)}
   .grid p {font-size: clamp(14px, 2.1vh, 18px); margin-top: 7px}
+}
+
+@font-face {
+  font-family: Newsreader;
+  src: url("assets/newsreader.woff2") format("woff2");
+  font-display: swap;
+}
+.brand,h1,h2 {font-family: Newsreader, Georgia, serif; font-weight: 400}
+.brand {letter-spacing: -.045em; padding-top: .13em; font-size: 39px}
+.brand img {width: 1.03em; height: auto; margin-top: -.18em}
+h1 {letter-spacing: -.054em; line-height: .98}
+h2 {letter-spacing: -.04em; font-size: clamp(26px,2.2vw,36px)}
+.label {font: 680 12px/1.35 Inter, sans-serif; color: var(--accent); letter-spacing: .13em}
+.label::before {width: 32px; height: 2px}
+.primary,.join {background: var(--accent); color: white; border-color: var(--accent)}
+.primary:hover, .join:hover {background: #81301a}
+.primary:hover svg {color: white}
+.hero .drawing::before {display:none}
+.hero .drawing img {filter: saturate(.82)}
+.grid .icon {stroke: #33372d; stroke-width: 1.7}
+.symbols-row svg:last-child {color: var(--accent)}
+.grid a:hover h2 {color: var(--accent)}
+footer {background: var(--accent); border: none}
+.foot,.foot .brand {color: var(--paper)}
+.foot .brand img {filter: brightness(0) invert(1)}
+@media (max-width: 850px) {
+  .brand {font-size: 30px}
+  .label {font-size: 11px}
+}
+@media (max-width: 720px) {
+  .hero {gap: 28px}
+  h1 {font-size: min(12vw,70px)}
 }
