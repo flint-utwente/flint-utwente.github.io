@@ -1,21 +1,85 @@
-const content = window.FLINKT_CONTENT || {};
-const addCards = (id, items, render) => {
-  const el = document.getElementById(id);
-  if (el) el.innerHTML = items.map(render).join("");
-};
-addCards("focus-grid", content.focusAreas || [], x => `<article class="focus-card"><span class="focus-no">${x.number}</span><div><div class="focus-icon">${x.icon}</div><h3>${x.title}</h3><p>${x.description}</p></div></article>`);
-addCards("updates-grid", content.updates || [], x => `<article class="update-card"><span>${x.type}</span><h3>${x.title}</h3><p>${x.description}</p></article>`);
-addCards("themes-list", content.themes || [], (x,i) => `<div class="theme-item"><span>0${i+1}</span><strong>${x}</strong></div>`);
-addCards("projects-list", content.projects || [], x => `<article class="project-card"><span>${x.status}</span><h3>${x.title}</h3><p>${x.description}</p></article>`);
-addCards("people-grid", content.people || [], x => `<article class="person-card"><div class="person-avatar" aria-hidden="true">${x.initials}</div><span>${x.role}</span><h3>${x.name}</h3><p><strong>${x.expertise}</strong></p><p>${x.bio}</p></article>`);
-document.getElementById("year").textContent = new Date().getFullYear();
-const toggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".main-nav");
-toggle.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", String(open));
-  toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+const pages = window.FLINT_CONTENT;
+const keys = Object.keys(pages);
+const home = document.querySelector('#overview');
+const detail = document.querySelector('#detail');
+const main = document.querySelector('main');
+const nav = document.querySelector('#navigation');
+const toggle = document.querySelector('.toggle');
+const title = document.title;
+const arrow = '<svg aria-hidden="true"><use href="#arrow"/></svg>';
+const illustration = name => `<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`;
+
+document.querySelector('#links').innerHTML = keys.map(key => {
+  const page = pages[key];
+  return `<a href="#${key}">
+      <div class="symbols-row">${illustration(page.icon)}${arrow}</div>
+      <h2>${page.title}</h2><p>${page.summary}</p>
+    </a>`;
+}).join('');
+
+function showPage() {
+  const key = location.hash.slice(1);
+  if (key === 'main') {
+    main.focus();
+    return;
+  }
+  const index = keys.indexOf(key);
+  const isHome = index < 0;
+  home.hidden = !isHome;
+  detail.hidden = isHome;
+  for (const link of nav.querySelectorAll('a')) {
+    if (link.hash === (isHome ? '#home' : location.hash)) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  document.title = isHome ? title : pages[key].title + ' — FLINT';
+  if (!isHome) {
+    const page = pages[key];
+    const next = keys[index + 1];
+    detail.innerHTML = `
+      <div class="heading">
+        <div>
+          <a class="back" href="#home">${arrow} Home</a>
+          <h1>${page.title}<span>.</span></h1>
+          <p class="lead">${page.lead}</p>
+        </div>
+        <div class="drawing">${illustration(page.icon)}<i></i><i></i><i></i><i></i></div>
+      </div>
+      ${page.sections.map(([heading, copy]) => `
+        <section class="row"><h2>${heading}</h2>
+          ${Array.isArray(copy)
+            ? '<ul>' + copy.map(item => '<li>' + item + '</li>').join('') + '</ul>'
+            : '<p>' + copy + '</p>'}
+        </section>`).join('')}
+      <a class="primary" href="#${next || 'home'}">${next ? pages[next].title : 'Back to home'} ${arrow}</a>`;
+  }
+  window.scrollTo(0,0);
+}
+function setMenu(open) {
+  toggle.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+}
+toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!toggle.contains(event.target)) setMenu(false);
+  const link = event.target.closest('a');
+  if (link && link.hash === location.hash) {
+    window.scrollTo(0,0);
+    main.focus({preventScroll:true});
+  }
 });
-nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-  nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false");
-}));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    toggle.focus();
+  }
+});
+document.querySelector('.skip').addEventListener('click', event => {
+  event.preventDefault();
+  main.focus();
+});
+window.addEventListener('hashchange', () => {
+  setMenu(false);
+  showPage();
+  main.focus({preventScroll:true});
+});
+showPage();
