@@ -1,16 +1,13 @@
-# FLINT design demo
+# FLINT monochrome demo
 
-Open `index.html` in a browser with the assets folder and source files beside it. The site works offline and needs no build or server. For presenting, the separate FLINT-abstract.html file contains the same site in one file.
-
-The homepage links to four sections. About FLINT covers the mission and goals. Research follows a material from assessment to reuse. Community covers the planned meetings and steering group. Membership explains eligibility and participation.
+Open index.html in a browser with the assets folder and source files beside it. The standalone FLINT-monochrome.html is the same demo in a single file for offline presentations.
 
 ## Editing the demo
 
-- Edit the section descriptions and page text in `content.js`.
-- Edit the homepage introduction, navigation and SVG icons in `index.html`.
-- Change the palette, typography and layout in `styles.css`.
-- `script.js` handles local navigation and the mobile menu.
+- Edit the four sections in content.js. Their titles and summaries also appear on the home page.
+- Edit the introduction, navigation, membership invitation and footer in index.html.
+- The empty mark in the header and footer uses the class `placeholder mark`. Replace both spans when a mark is chosen. The favicon is intentionally empty.
+- The wide placeholder uses the class `placeholder figure`. Replace that element with a full-width image and descriptive alternative text when a figure is chosen.
+- styles.css holds the typography, layout, responsive rules and motion preferences. script.js handles navigation and section transitions.
 
-The name follows the supplied FLINT text. The abstract F mark is a concept logo and the architectural drawing is an AI-generated illustration. The copy is condensed for discussion. The steel beam examples illustrate the research questions. They do not refer to a specific project. No forms collect information.
-
-Inter and Newsreader are bundled under the SIL Open Font License. See `assets/Inter-OFL.txt` and `assets/Newsreader-OFL.txt`.
+The files can be served directly from a static site root. No package installation or build is needed. The design uses Space Grotesk under the SIL Open Font License, included in assets/OFL.txt.

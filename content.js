@@ -1,7 +1,7 @@
 // Each entry supplies a homepage link and its corresponding section.
 window.FLINT_CONTENT = {
   about: {
-    title: "About FLINT", icon: "cube",
+    title: "About FLINT",
     summary: "Our mission, goals and place at the University of Twente.",
     lead: "A building can supply materials for the next one. At FLINT, we study how to make that exchange possible across many construction projects.",
     sections: [
@@ -15,7 +15,7 @@ window.FLINT_CONTENT = {
     ]
   },
   research: {
-    title: "Research", icon: "layers",
+    title: "Research",
     summary: "How digital tools can support reuse in construction.",
     lead: "How can a team designing a new building find out which parts of an existing one it can use? Our research follows that question from the first survey to the design.",
     sections: [
@@ -25,7 +25,7 @@ window.FLINT_CONTENT = {
     ]
   },
   community: {
-    title: "Community", icon: "members",
+    title: "Community",
     summary: "Research exchange, meetings and collaboration.",
     lead: "FLINT brings researchers from across the university together to test ideas, share work in progress and plan activities with construction practitioners.",
     sections: [
@@ -35,7 +35,7 @@ window.FLINT_CONTENT = {
     ]
   },
   membership: {
-    title: "Membership", icon: "badge",
+    title: "Membership",
     summary: "Who can join FLINT and how members take part.",
     lead: "FLINT welcomes University of Twente researchers from every faculty and at every career stage who want to advance circular construction.",
     sections: [

@@ -4,71 +4,82 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="FLINT is the Circular Construction Research Center at the University of Twente. Explore our research on reuse and meet our community.">
+  <meta name="theme-color" content="#fafafa">
   <title>FLINT — Circular Construction Research Center</title>
-  <link rel="icon" href="assets/flint.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script defer src="content.js"></script>
   <script defer src="script.js"></script>
 </head>
 <body id="home">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24">
-      <path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="1.7"/>
-    </symbol>
-    <symbol id="cube" viewBox="0 0 48 48">
-      <path d="m24 3 19 10.5v21L24 45 5 34.5v-21ZM5 13.5 24 24l19-10.5M24 24v21M14.5 8.25l19 10.5v10.5L24 34.5"/>
-    </symbol>
-    <symbol id="layers" viewBox="0 0 48 48">
-      <path d="m24 3 21 11-21 11L3 14ZM12.5 19 3 24l21 11 21-11-9.5-5M12.5 29 3 34l21 11 21-11-9.5-5"/>
-    </symbol>
-    <symbol id="members" viewBox="0 0 48 48">
-      <circle cx="24" cy="18.5" r="6.8"/>
-      <path d="M11 42v-2a13 11.5 0 0 1 26 0v2ZM14.5 7a6.5 6.5 0 1 0 0 12.5M13 23A11 10 0 0 0 2 33v2h5M33.5 7a6.5 6.5 0 1 1 0 12.5M35 23a11 10 0 0 1 11 10v2h-5"/>
-    </symbol>
-    <symbol id="badge" viewBox="0 0 48 48">
-      <rect x="3" y="9" width="42" height="31" rx="3"/>
-      <circle cx="16" cy="21" r="4.3"/>
-      <path d="M9 33a7 6.5 0 0 1 14 0M29 20h9M29 27h7"/>
+      <path d="M2 12h19m-8-8 8 8-8 8" stroke="currentColor" stroke-width="1.5" fill="none"/>
     </symbol>
   </svg>
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#home" aria-label="FLINT home"><img src="assets/flint.svg" width="40" height="40" alt="">FLINT</a>
+      <a class="brand" href="#home" aria-label="FLINT home">
+        <span class="placeholder mark" aria-hidden="true"></span>FLINT
+      </a>
       <button class="toggle" aria-expanded="false" aria-controls="navigation">Menu<span></span></button>
       <nav id="navigation" aria-label="Main">
         <a href="#home" aria-current="page">Home</a>
         <a href="#about">About</a>
         <a href="#research">Research</a>
         <a href="#community">Community</a>
-        <a class="join" href="#membership">Membership <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="join" href="#membership"><svg aria-hidden="true"><use href="#arrow"/></svg> Membership</a>
       </nav>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <div id="overview">
-      <section class="wrap hero">
-        <div class="intro">
-          <p class="label">University of Twente</p>
-          <h1>Circular<br>Construction<br>Research Center<span>.</span></h1>
-          <p class="lead">FLINT develops digital tools to match materials from existing buildings with new construction projects.</p>
-          <a class="primary" href="#research">Explore our research <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-        <div class="drawing">
-          <img width="1448" height="1086" src="assets/assembly.webp" alt="An abstract architectural drawing of a stair, an open frame and intersecting planes shown partly disassembled.">
+      <section class="hero">
+        <div class="placeholder figure" aria-hidden="true"><span class="label">Image placeholder</span></div>
+        <div class="wrap intro">
+          <div class="headline">
+            <p class="label">University of Twente</p>
+            <h1>Circular<br>Construction<br>Research Center.</h1>
+          </div>
+          <div class="summary">
+            <p>FLINT develops digital tools to match materials from existing buildings with new construction projects.</p>
+            <div class="actions">
+              <a class="primary" href="#research">Explore research <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="plain" href="#about">About FLINT</a>
+            </div>
+          </div>
         </div>
       </section>
       <nav class="directory" aria-label="Explore FLINT">
-        <div class="wrap grid" id="links"></div>
+        <div class="wrap directory-head"><h2>Explore FLINT</h2><span class="label">4 sections</span></div>
+        <div id="links"></div>
       </nav>
+      <section class="callout">
+        <div class="wrap">
+          <h2><span>Join the</span> <span>community.</span></h2>
+          <div class="summary">
+            <p>We welcome researchers from every faculty at the University of Twente, at every stage of their career.</p>
+            <a class="primary" href="#membership">Explore membership <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </section>
     </div>
     <article id="detail" class="wrap" hidden></article>
   </main>
   <footer>
-    <div class="wrap foot">
-      <a class="brand" href="#home" aria-label="FLINT home"><img src="assets/flint.svg" alt="" width="24" height="24">FLINT</a>
-      <span>Circular Construction Research Center</span>
-      <span>University of Twente</span>
+    <div class="wrap">
+      <div class="foot">
+        <a class="brand" href="#home" aria-label="FLINT home"><span class="placeholder mark" aria-hidden="true"></span>FLINT</a>
+        <nav aria-label="Footer">
+          <a href="#about">About</a>
+          <a href="#research">Research</a>
+          <a href="#community">Community</a>
+          <a href="#membership">Membership</a>
+        </nav>
+        <a href="#home" class="to-top">Home <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="credit"><span>© 2026 FLINT</span><span>Circular Construction Research Center</span><span>University of Twente</span></div>
     </div>
   </footer>
 </body>
